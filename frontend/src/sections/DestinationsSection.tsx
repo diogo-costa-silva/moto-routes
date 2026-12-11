@@ -117,7 +117,9 @@ export function DestinationsSection() {
   // Deselect click listener — IN useEffect WITH CLEANUP (fixes DestinationMap.tsx bug)
   // Original bug: listener was inside map.on('load') with no cleanup, capturing stale onDeselect
   const selectDestinationRef = useRef(selectDestination)
-  selectDestinationRef.current = selectDestination
+  useEffect(() => {
+    selectDestinationRef.current = selectDestination
+  })
 
   useEffect(() => {
     const map = mapRef.current
