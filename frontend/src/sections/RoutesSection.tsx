@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router'
 import { toast } from 'sonner'
-import { useMapContext } from '../contexts/MapContext'
+import { useMapContext } from '../contexts/useMapContext'
 import { saveCameraMemory, restoreCameraMemory } from '../lib/mapCameraMemory'
 import {
   LAYER_BASE,

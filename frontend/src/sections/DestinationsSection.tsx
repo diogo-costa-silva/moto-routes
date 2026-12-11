@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import mapboxgl from 'mapbox-gl'
-import { useMapContext } from '../contexts/MapContext'
+import { useMapContext } from '../contexts/useMapContext'
 import { saveCameraMemory, restoreCameraMemory } from '../lib/mapCameraMemory'
 import {
   DESTINATION_LAYERS,

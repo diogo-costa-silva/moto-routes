@@ -2,7 +2,7 @@ import mapboxgl from 'mapbox-gl'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
-import { useMapContext } from '../../contexts/MapContext'
+import { useMapContext } from '../../contexts/useMapContext'
 import {
   addContextDimLayer,
   addContextDimSources,
