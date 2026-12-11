@@ -60,7 +60,7 @@ export function RoutesSection() {
   const [activeSubRoute, setActiveSubRoute] = useState<Route | null>(null)
   const [showList, setShowList] = useState(false)
   const [sheetHeight, setSheetHeight] = useState(65)
-  const [animating, setAnimating] = useState(false)
+  const [animationMap, setAnimationMap] = useState<mapboxgl.Map | null>(null)
 
   const popupRef = useRef<mapboxgl.Popup | null>(null)
   const historyDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -70,7 +70,7 @@ export function RoutesSection() {
   const loading = routesLoading || roadsLoading
 
   // Stable callback — avoids restarting the RAF animation on every parent re-render
-  const handleAnimationComplete = useCallback(() => setAnimating(false), [])
+  const handleAnimationComplete = useCallback(() => setAnimationMap(null), [])
 
   // Fetch geo boundary GeoJSON when an area is selected
   const [geoBoundary, setGeoBoundary] = useState<GeoJSON.MultiPolygon | null>(null)
@@ -261,7 +261,7 @@ export function RoutesSection() {
       : { top: 60, bottom: 60, left: 320, right: 60 }
 
     map.fitBounds(bounds, { padding, duration: 1000, maxZoom: 13 })
-    map.once('moveend', () => setAnimating(true))
+    map.once('moveend', () => setAnimationMap(map))
   }, [selectedRoute, selectedAlternative, mapReady, isMobile, sheetHeight])
 
   // Effect 4: Sync sub-routes source
@@ -325,7 +325,7 @@ export function RoutesSection() {
   }, [effectiveRoute])
 
   // Effect 11: Reset animation when route changes
-  useEffect(() => { setAnimating(false) }, [selectedRoute?.id])
+  useEffect(() => { setAnimationMap(null) }, [selectedRoute?.id])
 
   // Effect 12: Clear sub-route when parent route changes
   useEffect(() => { setActiveSubRoute(null) }, [selectedRoute?.id])
@@ -558,9 +558,9 @@ export function RoutesSection() {
             onBackToParent={() => setActiveSubRoute(null)}
           />
         )}
-        {animating && selectedRoute && mapRef.current && (
+        {animationMap && selectedRoute && (
           <RouteAnimation
-            map={mapRef.current}
+            map={animationMap}
             layerId={LAYER_SELECTED}
             onComplete={handleAnimationComplete}
           />

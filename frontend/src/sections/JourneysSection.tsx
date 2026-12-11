@@ -68,14 +68,14 @@ export function JourneysSection() {
   const isMobile = useIsMobile()
   const [showList, setShowList] = useState(false)
   const [sheetHeight, setSheetHeight] = useState(65)
-  const [animating, setAnimating] = useState(false)
+  const [animationMap, setAnimationMap] = useState<mapboxgl.Map | null>(null)
   const didPreSelect = useRef(false)
 
-  const handleAnimationComplete = useCallback(() => setAnimating(false), [])
+  const handleAnimationComplete = useCallback(() => setAnimationMap(null), [])
 
   // Reset animation on stage change
   useEffect(() => {
-    setAnimating(false)
+    setAnimationMap(null)
   }, [selectedStage?.id])
 
   // Section mount: show journey layers, restore camera
@@ -148,7 +148,7 @@ export function JourneysSection() {
       duration: 1500,
       maxZoom: 13,
     })
-    map.once('moveend', () => setAnimating(true))
+    map.once('moveend', () => setAnimationMap(map))
   }, [selectedStage, mapReady, isMobile, sheetHeight])
 
   // Click + hover events on stages layer
@@ -283,9 +283,9 @@ export function JourneysSection() {
             onHeightChange={isMobile ? setSheetHeight : undefined}
           />
         )}
-        {animating && selectedStage && mapRef.current && (
+        {animationMap && selectedStage && (
           <RouteAnimation
-            map={mapRef.current}
+            map={animationMap}
             layerId={LAYER_JOURNEY_SELECTED}
             onComplete={handleAnimationComplete}
           />
